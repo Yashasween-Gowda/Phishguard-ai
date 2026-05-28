@@ -1,0 +1,11 @@
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+class Config:
+    FLASK_ENV = os.getenv("FLASK_ENV", "production")
+    DEBUG = os.getenv("FLASK_DEBUG", "0") == "1"
+    PORT = int(os.getenv("PORT", 5000))
+    HOST = os.getenv("HOST", "0.0.0.0")
+    ML_MODEL_PATH = os.getenv("ML_MODEL_PATH", "model/phishguard_model.pkl")
