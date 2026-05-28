@@ -9,3 +9,8 @@ class Config:
     PORT = int(os.getenv("PORT", 5000))
     HOST = os.getenv("HOST", "0.0.0.0")
     ML_MODEL_PATH = os.getenv("ML_MODEL_PATH", "model/phishguard_model.pkl")
+    
+    # Rate Limiting Configuration
+    RATELIMIT_DEFAULT = os.getenv("RATELIMIT_DEFAULT", "100 per day;20 per hour")
+    RATELIMIT_STRATEGY = "moving-window"
+    RATELIMIT_STORAGE_URI = "memory://"
