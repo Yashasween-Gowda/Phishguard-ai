@@ -1,6 +1,6 @@
 from flask import Blueprint, request, jsonify, current_app
 from backend.services.detector import DetectionService
-from backend.services.history_store import HistoryStore
+from backend.services.mongo_store import MongoStoreService
 
 analysis_bp = Blueprint("analysis", __name__)
 
@@ -20,9 +20,10 @@ def predict_url():
     try:
         result = DetectionService.analyze_url(url)
         
-        # 3. Store Telemetry Record
-        HistoryStore.add_url_record(
-            url=result["url"],
+        # 3. Store Telemetry Record in MongoDB Atlas
+        MongoStoreService.insert_record(
+            target_type="url",
+            target=result["url"],
             is_phishing=result["is_phishing"],
             risk_score=result["risk_score"],
             risk_level=result["risk_level"],
@@ -53,9 +54,10 @@ def predict_text():
     try:
         result = DetectionService.analyze_text(text)
         
-        # 3. Store Telemetry Record
-        HistoryStore.add_text_record(
-            text=result["text"],
+        # 3. Store Telemetry Record in MongoDB Atlas
+        MongoStoreService.insert_record(
+            target_type="text",
+            target=result["text"],
             is_phishing=result["is_phishing"],
             risk_score=result["risk_score"],
             risk_level=result["risk_level"],
@@ -73,7 +75,7 @@ def predict_text():
 @analysis_bp.route("/stats", methods=["GET"])
 def get_stats():
     current_app.logger.info("Fetching real-time server telemetry aggregates")
-    stats = HistoryStore.get_stats()
+    stats = MongoStoreService.fetch_statistics()
     return jsonify(stats), 200
 
 
@@ -81,7 +83,7 @@ def get_stats():
 def get_history():
     current_app.logger.info("Fetching analysis log records")
     limit = request.args.get("limit", default=50, type=int)
-    history_logs = HistoryStore.get_history(limit=limit)
+    history_logs = MongoStoreService.fetch_history(limit=limit)
     return jsonify({
         "limit": limit,
         "count": len(history_logs),

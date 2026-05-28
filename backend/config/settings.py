@@ -14,3 +14,7 @@ class Config:
     RATELIMIT_DEFAULT = os.getenv("RATELIMIT_DEFAULT", "100 per day;20 per hour")
     RATELIMIT_STRATEGY = "moving-window"
     RATELIMIT_STORAGE_URI = "memory://"
+    
+    # MongoDB Configuration
+    MONGO_URI = os.getenv("MONGO_URI", "mongodb://localhost:27017/")
+    MONGO_DB_NAME = os.getenv("MONGO_DB_NAME", "phishguard_db")
