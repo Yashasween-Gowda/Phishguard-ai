@@ -7,3 +7,6 @@ pydantic==2.7.1
 pydantic-settings==2.2.1
 requests==2.31.0
 gunicorn==22.0.0
+scikit-learn==1.4.2
+pandas==2.2.2
+numpy>=1.26.0

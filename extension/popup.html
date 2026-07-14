@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PhishGuard AI Real-time Shield</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <div class="logo">
+        <span class="logo-box">P</span>
+        <h1>PhishGuard <span class="accent">AI</span></h1>
+      </div>
+      <span id="connection-status" class="status offline">OFFLINE</span>
+    </header>
+
+    <!-- Content Area -->
+    <main>
+      <!-- Current URL Display -->
+      <div class="card url-card">
+        <span class="label">Target Link</span>
+        <div id="target-url" class="value truncate">Retrieving active URL...</div>
+      </div>
+
+      <!-- Loading State -->
+      <div id="loading-state" class="hidden">
+        <div class="spinner-container">
+          <div class="spinner"></div>
+        </div>
+        <p class="loading-text">Analyzing link threat vectors...</p>
+      </div>
+
+      <!-- Error State -->
+      <div id="error-box" class="error-box hidden"></div>
+
+      <!-- Result State -->
+      <div id="result-state" class="hidden">
+        <!-- Gauge & Verdict -->
+        <div class="verdict-container">
+          <div class="radial-gauge-container">
+            <svg class="radial-gauge" viewBox="0 0 100 100">
+              <circle class="gauge-track" cx="50" cy="50" r="40" />
+              <circle id="gauge-fill" class="gauge-fill" cx="50" cy="50" r="40" />
+            </svg>
+            <div id="gauge-text" class="gauge-text">0%</div>
+          </div>
+          <div class="verdict-details">
+            <span class="label">Classification</span>
+            <div id="verdict-label" class="verdict-badge">SAFE</div>
+            <div id="severity-label" class="severity-badge">LOW RISK</div>
+          </div>
+        </div>
+
+        <!-- Progress bar for confidence -->
+        <div class="metric-container">
+          <div class="metric-header">
+            <span>Model Confidence</span>
+            <span id="confidence-text">0%</span>
+          </div>
+          <div class="progress-track">
+            <div id="confidence-fill" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <!-- Suspicious Indicators -->
+        <div class="section-title">Heuristic Triggers</div>
+        <div id="indicators-list" class="indicators-list">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- API Verification -->
+        <div class="section-title">API Verification Results</div>
+        <div class="api-grid">
+          <div id="api-google" class="api-card">
+            <div class="api-header">
+              <span>🌐 Google Safe Browsing</span>
+              <span id="google-status" class="api-badge">Clean</span>
+            </div>
+            <div id="google-desc" class="api-desc">Not listed on malicious site lists.</div>
+          </div>
+          <div id="api-vt" class="api-card">
+            <div class="api-header">
+              <span>🛡️ VirusTotal Reputation</span>
+              <span id="vt-status" class="api-badge">Clean</span>
+            </div>
+            <div id="vt-desc" class="api-desc">No reputation issues found.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scan/Action Button -->
+      <button id="scan-btn" class="btn">Scan Current Page</button>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <span>Clean Architecture Shield</span>
+      <span>v1.0.0</span>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

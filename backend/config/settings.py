@@ -18,3 +18,8 @@ class Config:
     # MongoDB Configuration
     MONGO_URI = os.getenv("MONGO_URI", "mongodb://localhost:27017/")
     MONGO_DB_NAME = os.getenv("MONGO_DB_NAME", "phishguard_db")
+
+    # External Threat Intelligence APIs
+    GOOGLE_SAFE_BROWSING_API_KEY = os.getenv("GOOGLE_SAFE_BROWSING_API_KEY", "")
+    VIRUSTOTAL_API_KEY = os.getenv("VIRUSTOTAL_API_KEY", "")
+    VT_CONFIDENCE_THRESHOLD = float(os.getenv("VT_CONFIDENCE_THRESHOLD", "0.7"))

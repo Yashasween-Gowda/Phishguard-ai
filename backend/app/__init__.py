@@ -1,19 +1,15 @@
 import logging
 from logging.config import dictConfig
-from flask import Flask, jsonify
+from flask import Flask, jsonify, request
 from flask_cors import CORS
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
 
 from backend.config.settings import Config
+from backend.utils.limiter import limiter
 from backend.routes.analysis import analysis_bp
-
-# Initialize Limiter
-limiter = Limiter(
-    key_func=get_remote_address,
-    storage_uri="memory://",
-    strategy="moving-window"
-)
+from backend.routes.discussion import discussion_bp
+from backend.routes.articles import articles_bp
 
 def configure_logging(app: Flask):
     # Configure custom structured logging
@@ -61,6 +57,8 @@ def create_app(config_class=Config):
     
     # 4. Register Blueprints
     app.register_blueprint(analysis_bp, url_prefix="/api")
+    app.register_blueprint(discussion_bp, url_prefix="/api")
+    app.register_blueprint(articles_bp, url_prefix="/api")
     
     # 5. Global Custom Error Handlers
     @app.errorhandler(404)
