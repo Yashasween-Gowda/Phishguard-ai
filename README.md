@@ -1,45 +1,82 @@
-# PhishGuard AI
+# 🛡️ PhishGuard AI
 
-Production-ready, clean-architecture AI platform designed to detect and block phishing attacks in real time.
+An AI-powered phishing detection platform that identifies malicious URLs, emails, and SMS messages using Machine Learning and threat intelligence APIs. The system also includes a Chrome Extension for real-time website protection.
 
-## Directory Structure
+## 🚀 Features
+
+- 🔍 URL Phishing Detection
+- 📧 Email & SMS Analysis
+- 🤖 Machine Learning (Random Forest)
+- 🌐 Chrome Extension for Real-Time Protection
+- 📊 Analytics Dashboard
+- 📝 Threat History
+- 💡 Explainable AI (Detection Reasons)
+- ☁️ MongoDB Atlas Database
+
+## 🛠️ Tech Stack
+
+**Frontend**
+- React.js
+- Tailwind CSS
+- Recharts
+
+**Backend**
+- Flask
+- Python
+- Flask-CORS
+
+**Machine Learning**
+- Scikit-learn
+- Random Forest Classifier
+
+**Database**
+- MongoDB Atlas
+
+**Browser Extension**
+- Chrome Extension (Manifest V3)
+
+**Security APIs**
+- Google Safe Browsing API
+- VirusTotal API
+
+## 📂 Project Structure
 
 ```
 phishguard-ai/
- ├── frontend/               # Vite + React (TypeScript) SPA
- ├── backend/                # Flask (Python) threat prevention API
- ├── extension/              # Manifest V3 browser extension protection
- ├── model/                  # AI/ML threat classifiers
- └── docs/                   # Platform architecture and specs
+├── frontend/
+├── backend/
+├── extension/
+├── model/
+├── docs/
+└── README.md
 ```
 
-## Quick Start
+## ⚙️ Installation
 
-### 1. Prerequisites
-- Node.js (v18+)
-- Python (3.9+)
+### Backend
 
-### 2. Run Backend API
 ```bash
 cd backend
 python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
+venv\Scripts\activate
 pip install -r requirements.txt
 python app.py
 ```
-The backend API server will run at `http://localhost:5000`. You can inspect health status at `http://localhost:5000/health`.
 
-### 3. Run Frontend Web App
+### Frontend
+
 ```bash
 cd frontend
 npm install
-npm run dev
+npm start
 ```
-The React development server will start at the address printed in the console (usually `http://localhost:5173`).
 
----
+## 🎯 Future Enhancements
 
-## Clean Architecture Features
-- **Heuristics & ML:** Combines lexical rules with machine learning classification for high-precision detection.
-- **Microservice Layout:** Decoupled front-ends and back-ends.
-- **Glassmorphic Theme:** Dark-mode interface built with high-fidelity visual elements.
+- Browser support for Firefox and Edge
+- Deep Learning-based phishing detection
+- Mobile application
+- Real-time notification system
+
+## 👨‍💻 Author
+**Yashasween Gowda**
